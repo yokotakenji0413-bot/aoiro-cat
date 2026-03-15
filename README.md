@@ -1,97 +1,210 @@
-# お問い合わせフォーム
+# お問い合わせフォーム（COACHTECH確認テスト）
 
 ## アプリケーション概要
 
-ユーザーがお問い合わせ内容を入力し、確認画面を経て送信できるお問い合わせフォームアプリです。
-また、管理画面ではお問い合わせの一覧表示・検索・削除・エクスポート機能を利用できます。
+お問い合わせ内容を送信できるお問い合わせフォームアプリです。
+入力画面 → 確認画面 → 送信 → サンクスページ の流れでお問い合わせを送信できます。
+また管理画面では保存されたお問い合わせ内容を一覧で確認できます。
 
 ---
 
-## 環境構築
+# 作成した目的
 
-### Dockerビルド
+COACHTECH確認テスト課題としてLaravelのMVC構造を理解し、
+お問い合わせフォームアプリケーションを構築するため。
 
-```bash
-git clone git@github.com:yokotakenji0413-bot/aoiro_cat.git
-cd aoiro_cat
+---
+
+# アプリケーション機能
+
+* お問い合わせ入力
+* 入力内容確認
+* お問い合わせ送信（DB保存）
+* サンクスページ表示
+* 管理画面
+* お問い合わせ一覧表示
+
+---
+
+# 使用技術（実行環境）
+
+| 技術      | バージョン |
+| ------- | ----- |
+| PHP     | 8.4   |
+| Laravel | 12    |
+| MySQL   | 8.0   |
+| nginx   | 1.21  |
+| Docker  | 最新    |
+
+---
+
+# ER図
+
+```
++----------------+
+|   categories   |
++----------------+
+| id             |
+| name           |
+| created_at     |
+| updated_at     |
++----------------+
+        │
+        │ 1
+        │
+        │ N
++----------------+
+|    contacts    |
++----------------+
+| id             |
+| category_id    |
+| last_name      |
+| first_name     |
+| gender         |
+| email          |
+| tel            |
+| address        |
+| building       |
+| detail         |
+| created_at     |
+| updated_at     |
++----------------+
+
++----------------+
+|      users     |
++----------------+
+| id             |
+| name           |
+| email          |
+| password       |
+| created_at     |
+| updated_at     |
++----------------+
+```
+
+## テーブル構造
+
+### contacts
+
+| カラム         | 型         |
+| ----------- | --------- |
+| id          | bigint    |
+| category_id | bigint    |
+| last_name   | varchar   |
+| first_name  | varchar   |
+| gender      | tinyint   |
+| email       | varchar   |
+| tel         | varchar   |
+| address     | varchar   |
+| building    | varchar   |
+| detail      | text      |
+| created_at  | timestamp |
+| updated_at  | timestamp |
+
+---
+
+# URL設計
+
+| URL       | 機能         |
+| --------- | ---------- |
+| /         | お問い合わせ入力画面 |
+| /confirm  | 確認画面       |
+| /contacts | お問い合わせ保存   |
+| /thanks   | サンクスページ    |
+| /admin    | 管理画面       |
+
+---
+
+# 環境構築
+
+## リポジトリをクローン
+
+```
+git clone https://github.com/yokotakenji0413-bot/aoiro-cat.git
+```
+
+## ディレクトリ移動
+
+```
+cd aoiro-cat
+```
+
+## Dockerコンテナ作成
+
+```
 docker-compose up -d --build
 ```
 
 ---
 
-### Laravel環境構築
+# Laravel環境構築
 
-```bash
+## PHPコンテナへ入る
+
+```
 docker-compose exec php bash
+```
+
+## Composerインストール
+
+```
 composer install
+```
+
+## .envファイル作成
+
+```
 cp .env.example .env
+```
+
+## アプリケーションキー作成
+
+```
 php artisan key:generate
+```
+
+## マイグレーション実行
+
+```
 php artisan migrate
-php artisan db:seed
 ```
 
 ---
 
-## 使用技術（実行環境）
-
-* PHP 8.x
-* Laravel 8.x
-* MySQL 8.x
-* nginx
-* Docker / Docker Compose
-
----
-
-## ER図
-
-categoriesテーブルとcontactsテーブルは以下の関係になっています。
+# フォルダ構成
 
 ```
-categories
-──────────────
-id
-content
-
-      │ 1
-      │
-      │
-      │ N
-contacts
-────────────────
-id
-category_id
-first_name
-last_name
-gender
-email
-tell
-address
-building
-detail
+aoiro_cat
+│
+├ docker
+├ docker-compose.yml
+├ README.md
+│
+└ src
+   │
+   ├ app
+   │   ├ Http
+   │   │   └ Controllers
+   │   │
+   │   └ Models
+   │
+   ├ database
+   │   └ migrations
+   │
+   ├ public
+   │   └ css
+   │
+   ├ resources
+   │   └ views
+   │       ├ contact
+   │       ├ admin
+   │       └ layouts
+   │
+   └ routes
 ```
 
 ---
 
-## URL
-
-* 開発環境：<http://localhost/>
-* phpMyAdmin：<http://localhost:8080/>
-
----
-
-## 機能一覧
-
-* お問い合わせ入力
-* 確認画面表示
-* お問い合わせ送信
-* サンクスページ表示
-* 管理画面
-* お問い合わせ検索
-* お問い合わせ削除
-* CSVエクスポート
-
----
-
-## 作成者
+# 作成者
 
 横田 憲治

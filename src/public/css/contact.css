@@ -1,0 +1,19 @@
+.thanks {
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.thanks__message {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.thanks__button-link {
+    padding: 10px 25px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+}
